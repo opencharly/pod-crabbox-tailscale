@@ -58,10 +58,9 @@ tailscale status
 
 - `charly.yml` — the `pod-crabbox-tailscale` image (pinned base + root entrypoint).
 - `candy/tailscale-lease/` — the package, the drop-in, and the `check:` steps.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `.github/workflows/image.yml` — builds on `pull_request` and publishes at the
   merge tag, so the image tag equals the git tag.
-- `CHANGELOG/` — per-CalVer history.
 
 ## Related
 
