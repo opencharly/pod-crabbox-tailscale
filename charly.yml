@@ -5,23 +5,17 @@
 # tag, so the image tag and the git tag name the same build:
 # ghcr.io/opencharly/pod-crabbox-tailscale:<tag> is the tree tagged <tag>.
 repo: github.com/opencharly/pod-crabbox-tailscale
-defaults:
-    platform:
-        - linux/amd64
-    tag: auto
-    registry: ghcr.io/opencharly
-    build:
-        - pac
+default:
+    image_registry: ghcr.io/opencharly
 import:
     # The lease base image, pinned at the newest base tag. A variant imports one
     # image and inherits the whole `/crabbox` contract (sshd on 2222, the
     # `crabbox` login user with passwordless sudo, the read-only inputs, the
     # shared bootstrap and the readiness hook).
-    - crabbox: '@github.com/opencharly/pod-crabbox:v2026.307.1828'
+    - crabbox: '@github.com/opencharly/pod-crabbox:v2026.341.0442'
 discover:
     - path: candy
       recursive: true
-
 # The tailscale variant. The lease contract is inherited unchanged; this image
 # adds the `tailscale` CLI and the `tailscaled` daemon, plus the systemd drop-in
 # that forces tailscaled off UDP GSO for a TSI lease.
@@ -46,6 +40,8 @@ pod-crabbox-tailscale:
             (`tailscale up --authkey=…`) is a runtime concern and is never baked
             into the image.
         base: crabbox.pod-crabbox
+        platform:
+            - linux/amd64
         # An imported/OCI base does not inherit the parent's distro/build values,
         # so the CachyOS chain is declared here; the base image is itself CachyOS.
         distro:
@@ -65,7 +61,6 @@ pod-crabbox-tailscale:
             - /usr/local/bin/crabbox-tailscale-init
         candy:
             - tailscale-lease
-
 # =============================================================================
 # check-pod-crabbox-tailscale-contract — the disposable R10 bed for this image.
 #
